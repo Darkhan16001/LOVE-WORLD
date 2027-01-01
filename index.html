@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071624;color:#f7fbff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button{font:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:wait}.hidden{display:none!important}
-#world,#map{position:absolute;inset:0;width:100%;height:100%}#map{background:radial-gradient(ellipse at 45% 30%,#142c42,#040c17 80%)}
+#world,#map{position:absolute;inset:0;width:100%;height:100%}#map{z-index:0;isolation:isolate;background:radial-gradient(ellipse at 45% 30%,#142c42,#040c17 80%)}
 #vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,13,24,.47) 0%,transparent 27%,transparent 73%,rgba(1,12,23,.5) 100%);z-index:1}
 #hud{position:absolute;inset:0;pointer-events:none;z-index:3;padding:max(env(safe-area-inset-top),17px) 19px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.glass{background:linear-gradient(135deg,#041729ed,#10283ed4);border:1px solid #c7eaff2c;backdrop-filter:blur(13px);box-shadow:0 10px 30px #00132335}
@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:wait}.hidd
 #intro,#finish{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,#00132408,#020c18c2);text-align:center;pointer-events:auto}.panel{width:min(100%,530px);border-radius:32px;padding:36px 26px 29px;background:linear-gradient(140deg,#081e32b8,#041323ee);border:1px solid #bde7ff50;box-shadow:0 15px 84px #0007;backdrop-filter:blur(16px)}.panel .brand{font-size:11px;letter-spacing:.22em;margin-bottom:18px}.heart{font-size:48px;filter:drop-shadow(0 0 20px #9fe5ff99);line-height:1;margin:0 0 17px}.panel h1{font-size:clamp(30px,6.6vw,49px);line-height:1.1;letter-spacing:-.045em;margin:0 0 15px}.panel p{color:#c9e6f5;font-size:15px;line-height:1.55;margin:12px 0}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px 0 16px}.yes,.no{min-height:53px;border-radius:100px;font-size:16px;font-weight:820;padding:13px 21px;border:1px solid #def6ff40}.yes{min-width:165px;color:#0a2943;background:linear-gradient(120deg,#e1faff,#7fd9ff);box-shadow:0 0 30px #65c7ff4b;border:0}.no{background:#ffffff14;color:#f5fcff}.small{font-size:12px!important;color:#a9cddd!important}.loading{color:#bfe7ff!important}.creditsBtn{color:#b3def2;background:transparent;border:0;font-size:12px;text-decoration:underline}
 #loadToast{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:13px;min-width:155px;border-radius:18px;padding:15px 16px;pointer-events:none}
 #credits{background:#091a2d;color:#edf8ff;border:1px solid #b4edff55;border-radius:24px;width:min(91vw,590px);max-height:80vh;padding:22px;overflow:auto}#credits::backdrop{background:#000b}#credits h2{margin-top:0}#credits p,#credits li{font-size:14px;line-height:1.5}#credits a{color:#9ce3ff}.maplibregl-ctrl-attrib{font-size:9px!important;line-height:14px!important;background:#061525d9!important;color:#ddf3ff!important}.maplibregl-ctrl-attrib a{color:#d9f5ff!important}.maplibregl-ctrl-attrib.maplibregl-compact{margin-bottom:2px!important}.maplibregl-ctrl-bottom-right{z-index:4}.maplibregl-ctrl-attrib-button{background-color:#e1f8ff!important}
-.leaflet-container{background:#0e2435!important;outline:none}.leaflet-control-attribution{background:#061525df!important;color:#d8f3ff!important;font-size:9px!important}.leaflet-control-attribution a{color:#bcecff!important}#mapError{background:#3d2024d6;color:#ffeced;border-radius:14px;padding:12px;font-size:12px;margin-top:13px}
+.leaflet-container{background:#0e2435!important;outline:none}.leaflet-control-attribution{max-width:100vw;white-space:normal;background:#061525df!important;color:#d8f3ff!important;font-size:9px!important}.leaflet-control-attribution a{color:#bcecff!important}#mapError{background:#3d2024d6;color:#ffeced;border-radius:14px;padding:12px;font-size:12px;margin-top:13px}
 @media(max-width:550px){#hud{padding:max(env(safe-area-inset-top),13px) 10px calc(24px + env(safe-area-inset-bottom))}.loc{padding:11px 12px;border-radius:16px;max-width:calc(100% - 94px)}.loc h1{font-size:22px}.spot{font-size:12px}.status{padding:11px 10px;min-width:83px;border-radius:16px}.status strong{font-size:18px}.status div{font-size:10px}.control button{font-size:12px;padding:8px 12px;min-height:43px}.control .icon{min-width:43px}.message{font-size:13px}.panel{padding:29px 20px}.panel .brand{margin-bottom:15px}.heart{font-size:43px}.routeNames{font-size:11px}#routeBadge{top:max(128px,17vh)}}
 @media(max-height:470px){.panel{padding:16px 24px;max-width:540px}.heart{font-size:30px;margin-bottom:8px}.panel h1{font-size:30px}.panel p{margin:8px 0}.panel .brand{margin-bottom:6px}.actions{margin:12px 0}.small{margin:4px 0!important}#hud{padding:8px 10px 17px}#routeBadge{top:106px}.message{margin-bottom:4px}}
 </style>
@@ -103,7 +103,7 @@ function fallback(reason){
   const streets=L.tileLayer(mapurl+'osm_3857/default/g/{z}/{y}/{x}.jpg',{maxNativeZoom:17,maxZoom:18,keepBuffer:2,attribution:'Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://maps.eox.at/">Rendering © EOX</a>'});
   const latlng=o=>o.center?[o.center[1],o.center[0]]:l.getCenter();
   const move=o=>{
-    const dest=latlng(o),z=o.zoom??l.getZoom(),dur=Math.max(.3,(o.duration||0)/1000);
+    const dest=latlng(o),z=sat?Math.min(14.7,o.zoom??l.getZoom()):(o.zoom??l.getZoom()),dur=Math.max(.3,(o.duration||0)/1000);
     if(l.getCenter().distanceTo(dest)<.5&&Math.abs(z-l.getZoom())<.05){
       l.setView(dest,z,{animate:false});return;
     }
@@ -111,7 +111,7 @@ function fallback(reason){
   };
   map={
     getCenter:()=>l.getCenter(),getZoom:()=>l.getZoom(),stop:()=>{l.stop();return map},
-    jumpTo:o=>{l.setView(latlng(o),o.zoom??l.getZoom(),{animate:false});return map},flyTo:o=>{move(o);return map},easeTo:o=>{move(o);return map},
+    jumpTo:o=>{l.setView(latlng(o),sat?Math.min(14.7,o.zoom??l.getZoom()):(o.zoom??l.getZoom()),{animate:false});return map},flyTo:o=>{move(o);return map},easeTo:o=>{move(o);return map},
     once:(e,fn)=>{l.once(e,fn);return map},off:(e,fn)=>{l.off(e,fn);return map},
     getLayer:id=>id==='satellite',
     setLayoutProperty:(id,key,value)=>{if(value==='visible'){l.removeLayer(streets);source.addTo(l)}else{l.removeLayer(source);streets.addTo(l)}},
